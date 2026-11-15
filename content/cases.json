@@ -1,0 +1,542 @@
+[
+ {
+  "id": "vr-cpr",
+  "title": "VR CPR Training Experience",
+  "tag": "VR · EDUCATIONAL TECHNOLOGY",
+  "meta": [
+   "B.Des 2022–26, JK Lakshmipat University",
+   "Tools: Unity, Blender, Figma"
+  ],
+  "link": {
+   "label": "OPEN PROTOTYPE VIDEO FOLDER ↗",
+   "href": "https://drive.google.com/drive/folders/1j8C4xS2acSKDWe-hdL193atSHt1iYecp?usp=drive_link"
+  },
+  "sections": {
+   "intro": {
+    "p": [
+     "An immersive learning experience that turns CPR awareness into interactive, hands-on practice for students through Virtual Reality. It is made for students who find text boring, to make the curriculum more interesting and to make immersion part of the learning.",
+     "Why Basic CPR Awareness: in 10th standard, at a state-level sports event, I watched a swimmer collapse near the end of a race and saw chest compressions given for the first time. Later my school introduced the fundamentals of Basic CPR Awareness, which sparked my curiosity about first aid and made me want to make this knowledge more accessible and engaging.",
+     "The goal is not to train children as medical professionals. It is to introduce emergency awareness, reduce panic, build confidence and teach basic response behaviour."
+    ],
+    "img": [
+     [
+      "vr/01",
+      "Project cover"
+     ]
+    ]
+   },
+   "problem": {
+    "p": [
+     "Learners are taught first aid and Basic CPR Awareness through traditional classroom methods, but rarely get to experience and practise emergency response in realistic situations. That gap between theory and practice can lead to hesitation, confusion and a lack of confidence at critical moments.",
+     "Problem statement: “From Knowing to Doing: Enhancing First-Aid and CPR Preparedness Through Immersive Learning.”",
+     "How-might-we questions explored:"
+    ],
+    "b": [
+     "Transform first-aid learning from passive reading into an active, experiential experience.",
+     "Help learners retain emergency response procedures beyond the classroom.",
+     "Help learners feel more confident when faced with an emergency.",
+     "Reduce panic and hesitation through simulated practice.",
+     "Use VR to safely simulate emergencies that are hard to recreate in a classroom."
+    ],
+    "img": [
+     [
+      "vr/27",
+      "Problem statement"
+     ],
+     [
+      "vr/26",
+      "How-might-we questions"
+     ]
+    ]
+   },
+   "research": {
+    "p": [
+     "Secondary research: my slide cites “only 7.0% of respondents demonstrated awareness of basic CPR procedures”, alongside newspaper and journal articles on CPR awareness in India (for example IAP-CPR awareness sessions at AIIMS Bhopal and national CPR training figures).",
+     "Curriculum: Basic CPR Awareness is one topic among 20 in the NCERT “Safety and First Aid” chapter (7 pages of text and 1 page of assessment, around 4,500 words and 4 images).",
+     "Primary research: interviews on 30 May and 1 June 2026 with a school teacher (Science & Health Education, Grades 8–10, Delhi), Class 8 students (13–15 years, Delhi) and a parent of a Class 7 child (Delhi NCR)."
+    ],
+    "q": [
+     "“Practical is everything… You need muscle memory, you need to feel the resistance.” — Teacher",
+     "“The book doesn't really explain that in a way that makes sense to me, I just do it to get myself pass.” — Student",
+     "“If I want to teach my child to swim, I don't give them a book about swimming. They need to get in the water and actually practice.” — Parent"
+    ],
+    "b": [
+     "Teachers: the textbook lacks practical application and confidence-building; students can pass written tests but lack muscle memory and confidence.",
+     "Students: very little retention, textbook fatigue, no hands-on practice, and fear of failure, embarrassment and freezing in a real emergency.",
+     "Parents: unsure what their child is actually learning, doubt the child would act in an emergency, and worry about confidence under pressure."
+    ],
+    "img": [
+     [
+      "vr/05",
+      "Secondary research"
+     ],
+     [
+      "vr/19",
+      "Teacher interview"
+     ],
+     [
+      "vr/20",
+      "Student interview"
+     ],
+     [
+      "vr/21",
+      "Parent interview"
+     ],
+     [
+      "vr/22",
+      "Stakeholder mapping"
+     ]
+    ]
+   },
+   "approach": {
+    "p": [
+     "I followed the Double Diamond. Discover: why Basic CPR Awareness, secondary research, competitor analysis and press/web research. Define: user journey, user goals and stakeholder mapping. Develop: problem statement, how-might-we questions, mood board, ideation and UX flow. Deliver: the VR application and user testing.",
+     "Competitor analysis compared a CPR and first-aid mobile app (trusted content, mostly 2-D), Lifesaver VR (realistic scenarios, limited experimental simulations), Body Interact (high realism but for medical professionals) and Oxford Medical Simulations (advanced but expensive, professional audience). The opportunity: hands-on immersive learning that is simple enough for school students.",
+     "Tools: Nano Banana Pro for mood-board and storyboard images, Claude Max for data sorting and insight refinement, Blender to recreate the vision for Unity, Unity to develop the application, and Figma for file sorting."
+    ],
+    "img": [
+     [
+      "vr/29",
+      "Competitor analysis"
+     ],
+     [
+      "vr/30",
+      "Information architecture"
+     ]
+    ]
+   },
+   "explore": {
+    "p": [
+     "Low-fidelity layouts established an approved layout for all UI screens. A design system followed: Poppins and Inter typography, simple line icons, and colour roles for stability, alerts, success and highlights.",
+     "High-fidelity iterations explored identifying the xiphisternal line, a ‘Before we begin’ calibration step, and the compression practice screen where a graph and waves form for a set number of compressions and a white line shows that time is up."
+    ],
+    "img": [
+     [
+      "vr/31",
+      "Low-fidelity layouts"
+     ],
+     [
+      "vr/32",
+      "Design system"
+     ],
+     [
+      "vr/33",
+      "High-fidelity — iteration 1"
+     ],
+     [
+      "vr/34",
+      "Iteration 2"
+     ],
+     [
+      "vr/35",
+      "Iteration 3.2"
+     ]
+    ]
+   },
+   "outcome": {
+    "p": [
+     "The result is a VR application developed in Unity: calibrate the device and mannequin, practise compressions with live graph and wave feedback, and earn a ‘CPR Awareness Badge’ on completion. The prototype video is linked below.",
+     "User testing is listed in the method, but no test results are documented, so none are reported here."
+    ],
+    "img": [
+     [
+      "vr/36",
+      "Visualisation of iteration 1"
+     ],
+     [
+      "vr/37",
+      "Visualisation of iteration 3"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "jk-tyre",
+  "title": "JK Tyre — Total Control, Systems Design",
+  "tag": "SYSTEMS DESIGN · TEAM PROJECT",
+  "meta": [
+   "B.Des Semester 7, Institute of Design, JK Lakshmipat University, Jaipur",
+   "Team: Anannay Namdeo, Hemang Bharadwaj, Kedar Mulay, Riddhi Rajawat, Shivesh Vijay, Shreyash Litoria"
+  ],
+  "sections": {
+   "intro": {
+    "p": [
+     "A design intervention on the systems, structures, processes and cultures at the Raghupati Singhania Centre of Excellence (RPSCoE), Mysore, JK Tyre's Global Technology Centre inaugurated in 2018.",
+     "The project studies the social and cultural systems of RPSCoE: mapping people, processes and environments with their dependencies and feedbacks, then proposing concepts for systemic improvement."
+    ],
+    "img": [
+     [
+      "jk/01",
+      "Project cover"
+     ],
+     [
+      "jk/05",
+      "RPSCoE, Mysore"
+     ]
+    ]
+   },
+   "problem": {
+    "p": [
+     "Objective: understand how the centre's people, processes and culture interact, and find leverage points for change.",
+     "Scope: our observations centred on HASETRI, the Product Development Centre (PDC) and the HR department, with a focus on the human element and organisational culture. Research was conducted under guided supervision and is limited to the information shared with us."
+    ]
+   },
+   "research": {
+    "p": [
+     "An 11-day immersion at RPSCoE: observation, conversations and lived experiences. We mapped the organisational structure, the two bodies at work (PDC for tyre design and development; HASETRI for materials and compound research, testing and benchmarking) and the process of developing a new tyre.",
+     "Six systemic trends emerged:"
+    ],
+    "b": [
+     "Employee engagement activities fluctuate and their value is not measured.",
+     "The innovation and patent culture has not reached every employee.",
+     "Employees follow instructions without seeing the bigger picture, so work becomes mechanical.",
+     "Training is well planned, but skills gained are not reflected in career growth.",
+     "HASETRI and PDC are deeply intertwined, yet their interactions remain strained.",
+     "A legacy-driven culture with rigid SOPs resists new ways of working."
+    ],
+    "img": [
+     [
+      "jk/06",
+      "Immersion"
+     ],
+     [
+      "jk/09",
+      "Organisational structure"
+     ],
+     [
+      "jk/12",
+      "Process of developing a new tyre"
+     ],
+     [
+      "jk/14",
+      "Systemic trend: engagement activities"
+     ],
+     [
+      "jk/16",
+      "Systemic trend: ownership of work"
+     ],
+     [
+      "jk/18",
+      "Systemic trend: HASETRI and PDC"
+     ]
+    ]
+   },
+   "approach": {
+    "p": [
+     "From the trends we defined four areas of opportunity and turned each into ‘how might we’ questions: Motivation & Morale of Employees, The Innovation Culture, Relations between PDC & HASETRI, and Employee Engagement & Participation."
+    ],
+    "img": [
+     [
+      "jk/21",
+      "Areas of opportunity"
+     ]
+    ]
+   },
+   "explore": {
+    "p": [
+     "Seven core concepts, each documented with how it fits the system, artefacts and policy changes, who benefits, impact and risks with mitigations:"
+    ],
+    "b": [
+     "Purpose-Linked Visibility Mapping System — shows why a task matters, who it depends on and who it affects.",
+     "Impact Prototyping Sessions.",
+     "Innovation Blueprints integrated into daily workflows — a small ‘innovation section’ in routine documents.",
+     "Outcome-Driven Innovation Tracks.",
+     "Joint Alignment & Translation Cell (JATC) with Embedded Ambassadors between PDC and HASETRI.",
+     "Engagement Intelligence Dashboard — quick pre/post check-ins on engagement activities.",
+     "Employee Engagement Activity Schedule — protected quarterly engagement windows.",
+     "Supplementary concepts: Collective Story & Resolution Forums, HOD for a Day, and an In-House Well-Being Therapist."
+    ],
+    "img": [
+     [
+      "jk/24",
+      "Concept 1"
+     ],
+     [
+      "jk/31",
+      "Concept 2"
+     ],
+     [
+      "jk/56",
+      "Concept 5 (JATC)"
+     ],
+     [
+      "jk/65",
+      "Concept 6"
+     ],
+     [
+      "jk/72",
+      "Concept 7"
+     ]
+    ]
+   },
+   "outcome": {
+    "p": [
+     "The outcome is a set of system-level concepts plus policy-level recommendations in each of the four areas, for example a Mandatory Context Inclusion Policy, an Experimentation Protocol, a Joint Alignment Governance Policy and a Quarterly Engagement Time Allocation Policy.",
+     "This was a proposal-stage study; the document does not report implementation results."
+    ],
+    "img": [
+     [
+      "jk/84",
+      "Policy-level recommendations"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "aqi",
+  "title": "Managing Dust Allergies with IoT Solutions",
+  "tag": "IoT · RESEARCH-LED DESIGN",
+  "meta": [
+   "Design project: AQI monitoring device + application"
+  ],
+  "sections": {
+   "intro": {
+    "p": [
+     "An IoT system to help people manage dust allergies at home and in institutions: indoor and outdoor air-quality sensors, automated windows with HEPA filtration, and a companion app.",
+     "Context from the research: 69% of Indian homes reported at least one person with dust-related health issues; one study found 80.3% of people tested were allergic to dust mites; and at least 45% of young people with asthma are allergic to house dust mites (as cited in the project)."
+    ],
+    "img": [
+     [
+      "aqi/01",
+      "Project cover"
+     ]
+    ]
+   },
+   "problem": {
+    "p": [
+     "Problem statement: “In our increasingly urbanized and polluted environments, how can we develop a system that seamlessly integrates into homes and institutions to effectively prevent dust and allergens, maintain optimal ventilation, and ensure air quality, all while being low-maintenance, and minimally invasive to daily life and comfort?”",
+     "Design gaps identified:"
+    ],
+    "b": [
+     "Inefficient ventilation system",
+     "Cleaning of out-of-bound areas",
+     "Comfort vs. prevention dilemma",
+     "Social embarrassment",
+     "Physical and cognitive exhaustion due to allergy flare-ups"
+    ],
+    "img": [
+     [
+      "aqi/16",
+      "Problem statement"
+     ]
+    ]
+   },
+   "research": {
+    "p": [
+     "Four strands: a literature review (dust allergy, allergens, dust mites, indoor and outdoor pollution, existing IoT solutions), quantitative research (questionnaires and surveys on triggers and reactions), qualitative research (interviews on personal triggers, challenges and emotional and professional impact) and interpretation into insights.",
+     "Survey findings: 53% of users tend to have flare-ups early in the morning; 72% agreed that allergy negatively affects their social and professional interactions; wearing masks, taking medication and avoiding triggers were the most common ways of coping."
+    ],
+    "q": [
+     "“There was some construction work going on outside my office… whenever someone opens any windows for ventilation, I used to start sneezing like anything and couldn't work for the rest of the day.”",
+     "“At work — the design workplaces are very dusty and the exposure is pretty much unavoidable.”"
+    ],
+    "b": [
+     "Sorting rarely used items such as wardrobes or old books disturbs settled dust and triggers immediate reactions.",
+     "Many people wish to control how dust enters and accumulates in their homes.",
+     "Dust gathers in rarely accessed indoor areas that are not part of regular cleaning.",
+     "People feel embarrassed about their allergies in formal conversations, and flare-ups compromise both physical and cognitive tasks."
+    ],
+    "img": [
+     [
+      "aqi/04",
+      "When flare-ups happen"
+     ],
+     [
+      "aqi/05",
+      "Triggering activities"
+     ],
+     [
+      "aqi/06",
+      "Emotional impact"
+     ],
+     [
+      "aqi/07",
+      "Social and professional impact"
+     ],
+     [
+      "aqi/08",
+      "Management strategies"
+     ],
+     [
+      "aqi/14",
+      "Key insights"
+     ]
+    ]
+   },
+   "approach": {
+    "p": [
+     "How-might-we questions included: how might we prevent dust getting in without giving up ventilation, how might we know how many dust particles are in the surroundings, and how might we keep indoor air quality consistently safe without active human intervention.",
+     "Ideas were sketched on paper first. The chosen direction: an automated window with a HEPA filter (HEPA filters remove at least 99.97% of particles as small as 0.3 microns, as cited) and indoor and outdoor sensors that monitor AQI and automate the window. The display was designed to resemble an air purifier so it feels familiar."
+    ],
+    "img": [
+     [
+      "aqi/18",
+      "Ideation sketches"
+     ],
+     [
+      "aqi/19",
+      "Idea: automated window with HEPA filter"
+     ],
+     [
+      "aqi/20",
+      "Indoor and outdoor sensor integration"
+     ]
+    ]
+   },
+   "explore": {
+    "p": [
+     "Three scenarios were mapped: indoor healthy / outdoor polluted, indoor polluted / outdoor clean, and both polluted. A window automation circuit was prototyped.",
+     "The app uses Poppins with a warm dark palette (Davy's gray, Café noir, Night) and offers real-time indoor and outdoor AQI, auto and manual window control, a daily summary, weekly AQI trends with window open and close times, notifications with suggested tasks, and a two-step sensor set-up."
+    ],
+    "img": [
+     [
+      "aqi/21",
+      "Scenarios"
+     ],
+     [
+      "aqi/22",
+      "Window automation circuit"
+     ],
+     [
+      "aqi/24",
+      "App: real-time monitoring and control"
+     ],
+     [
+      "aqi/25",
+      "App: trends over time"
+     ],
+     [
+      "aqi/26",
+      "App: notifications and tasks"
+     ],
+     [
+      "aqi/28",
+      "App screens"
+     ],
+     [
+      "aqi/30",
+      "App screens: window states"
+     ]
+    ]
+   },
+   "outcome": {
+    "p": [
+     "The result is a concept for a sensor-driven, window-automation system with a companion app, designed so people can keep ventilation without letting allergens in.",
+     "The document presents the concept and app design; it does not report test results or measured outcomes."
+    ]
+   }
+  }
+ },
+ {
+  "id": "artevia",
+  "title": "ARTEVIA.AI",
+  "tag": "AI · AR MUSEUM COMPANION",
+  "meta": [
+   "AI-powered AR museum companion — shown with the Indian Museum as the example setting",
+   "Design system typeface: Satoshi"
+  ],
+  "sections": {
+   "intro": {
+    "p": [
+     "Artevia is an AI agent for museums and places of history: a companion that helps visitors explore artifacts, ask questions and learn in more depth during their visit. The concept blends Augmented Reality with AI so users can explore artifacts deeper.",
+     "The experience is presented through the AI guide ‘The Curator’, with onboarding, a personalised home, exploration, artifact details, audio stories, quizzes and an AI chat assistant."
+    ],
+    "img": [
+     [
+      "artevia/07",
+      "UI screens — onboarding"
+     ]
+    ]
+   },
+   "problem": {
+    "p": [
+     "Problem statement: “Museum visitors often rely on limited exhibit descriptions, which may not provide the depth of information required to fully understand the historical, cultural, or artistic significance of an artifact. As a result, visitors seeking a more engaging and personalized learning experience are left without accessible, context-rich information during their museum journey.”",
+     "Key goal: “To transform traditional museum visits into immersive, AI-powered learning experiences by providing visitors with personalized, context-rich insights that extend beyond the limitations of static exhibit information.”"
+    ],
+    "img": [
+     [
+      "artevia/02",
+      "Problem statement"
+     ],
+     [
+      "artevia/03",
+      "Key goal"
+     ]
+    ]
+   },
+   "research": {
+    "p": [
+     "Secondary research, drawn from published studies on AI guides and AR in museums. My own primary research (interviews, observation) is still to be added.",
+     "Six insights I took from the literature:"
+    ],
+    "b": [
+     "Ground answers in approved sources. The best-evidenced deployment, a guide at Sanxingdui Museum in China tested on 69,550 real visitor questions, reported 95.6% correct answers and was grounded in a knowledge graph to limit invented answers (scoping review of 28 works, 2025–26).",
+     "Accuracy and creativity pull against each other. In a blind expert rating of three frontier models answering children's science-centre questions, more surprising answers tended to score lower on accuracy and clarity (arXiv 2412.05200). Keep facts and storytelling visibly separate.",
+     "The AI speaks with the institution's voice, and trust is fragile. The review frames it as “accuracy becomes a question of authority”. Say when the agent is unsure and offer a human fallback.",
+     "Evidence that AI guides improve the visit is thin. Only 6 of 28 reviewed works had evaluations strong enough to judge effectiveness; a Stockholm chatbot study with 30 visitors found no significant difference from the museum's app. Claims need testing with real visitors.",
+     "Messy input should still work. A GPT-4o gallery-tour prototype handled typos, one-word queries and several languages, but was less predictable on subjective requests and gave no reasons for its picks (Vasic et al., 2024, no user study).",
+     "Simple, controllable interfaces win. In field tests of the MuseumEye AR guide (26 visitors in Leeds, 20 in Cairo), the authors recommend familiar gestures, user control of audio, a light app, and AR offered as an option. After redesign, immersion rose from 3.76 to 4.45 out of 5. Samples are small and descriptive."
+    ],
+    "img": [
+     [
+      "artevia/07",
+      "Onboarding: personalisation"
+     ]
+    ]
+   },
+   "approach": {
+    "p": [
+     "The design follows five principles: immersive exploration, AI-driven assistance, clarity and focus, consistency, and accessibility first. A dark theme with strong hierarchy reduces cognitive load, and the purple glow adds depth.",
+     "Accessibility decisions documented in the design system: text meets WCAG AA contrast (minimum 4.5:1), touch targets are at least 44×44 px, the type scales with user settings, focus states are visible, and information is never conveyed by colour alone."
+    ],
+    "img": [
+     [
+      "artevia/04",
+      "Design system"
+     ]
+    ]
+   },
+   "explore": {
+    "p": [
+     "The UI screens cover the visitor journey from first launch to review:",
+     "Onboarding — a splash introducing spatial audio tours, then interest and persona selection, language choice and ‘Build my tour’.",
+     "Explore — a floor map with artifact markers, a ‘My Curation’ feed grouped by gallery, curated picks with a discovery checklist, and artifact detail pages with an overview, details, stories and AI insight.",
+     "Artifact tools — an Artifact Explorer (directions, Ask AI, story, AR mode, quiz), audio stories with ‘Curator’s Voice’, and a rating screen with quick labels."
+    ],
+    "img": [
+     [
+      "artevia/07",
+      "Onboarding"
+     ],
+     [
+      "artevia/05",
+      "Explore"
+     ],
+     [
+      "artevia/06",
+      "Home: artifact explorer, rating and Curator's Voice"
+     ]
+    ]
+   },
+   "outcome": {
+    "p": [
+     "The design system defines the colour system (primary purples, neutrals and semantic colours), Satoshi typography, components (buttons, cards, chips, search, AI chat bubble, sheets, bottom navigation), imagery and interaction states, on an 8-pt grid.",
+     "The AI chat assistant lets visitors ask about the selected artifact, listen to the full story, take a short quiz (with answer feedback and ‘Ask more to AI’) or ask where it was found.",
+     "These are designed UI screens; no user-testing results or measured outcomes are documented, so none are reported."
+    ],
+    "img": [
+     [
+      "artevia/01",
+      "AI-chat assistant"
+     ],
+     [
+      "artevia/04",
+      "Design system"
+     ]
+    ]
+   }
+  }
+ }
+]
