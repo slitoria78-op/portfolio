@@ -770,6 +770,7 @@ const SLOT_TOP = BOX(0.0680, 0.1709, 0.8639, 0.2996), SLOT_BOT = BOX(0.0697, 0.5
 const GALS = {
   illus: { count: 7, dir: 'pages/illus/', ext: '.webp', label: 'Digital illustrations', item: 'Illustration', slots: {} },
   works: { count: 9, dir: 'pages/works/', ext: '.webp', label: '3D works', item: '3D works screen', slots: {
+    6: [{ type: 'video', src: 'videos/stylized', poster: 'videos/stylized.jpg', box: SLOT_BOT, label: 'Stylized night scene animation' }],
     8: [{ type: 'video', src: 'videos/blackhole', poster: 'videos/blackhole.jpg', box: SLOT_TOP, label: 'Black hole animation render' },
         { type: 'video', src: 'videos/donut', poster: 'videos/donut.jpg', box: SLOT_BOT, label: 'Abstract donut animation render' }],
     9: [{ type: 'image', src: 'pages/works/cube.webp', box: SLOT_TOP, label: 'Abstract cube render' }],
