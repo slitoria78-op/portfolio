@@ -82,7 +82,7 @@ let CAM = null;
 const _p = new THREE.Vector3(), _f = new THREE.Vector3(), _u = new THREE.Vector3();
 const FOCUS_DIST = 7;   // world units the camera leans in when a page is open (larger = bigger screen)
 function portraitK() { const a = innerWidth / innerHeight; return Math.min(1, Math.max(0, (1.3 - a) / 0.8)); }   // 0 desktop .. 1 phone portrait
-function focusDist() { return FOCUS_DIST; }
+function focusDist() { const ph = Math.min(1, Math.max(0, (560 - innerWidth) / 140)) * Math.sqrt(portraitK()); return FOCUS_DIST * (1 - 0.58 * ph); }   // narrow phones in portrait: lean in less so the whole open screen fits the width (tablets/desktop unchanged)
 function homeLean() { return 15 * Math.sqrt(portraitK()); }                  // phones: start closer so the console fills the width
 const MOVE = 0.22;   // fraction of the original dolly that is kept (smaller = calmer camera)
 function applyCamera(t, parallax) {
