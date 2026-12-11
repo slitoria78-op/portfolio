@@ -375,9 +375,9 @@ function openPage(key) {
   S.prev = S.on ? S.cur : null; S.prevScroll = S.scroll;
   S.cur = key; S.scroll = 0; S.scrollT = 0; S.slide = S.prev ? 0 : 1;
   if (!S.on) { S.on = true; S.boot = 0; sfx.boot(); } else sfx.page();
-  S.dirty = true; syncMenu(); pushRoute('#/' + (SLUG[key] || 'about'), true);
+  S.dirty = true; syncMenu(); pushRoute('#/' + (SLUG[key] || 'about'), true); pgSync();
 }
-function closeScreen() { S.on = false; S.cur = null; S.prev = null; S.slide = 1; S.dirty = true; syncMenu(); pushRoute('#/'); }
+function closeScreen() { S.on = false; S.cur = null; S.prev = null; S.slide = 1; S.dirty = true; syncMenu(); pushRoute('#/'); pgSync(); }
 function go(key) {                                // key: page id | 'home'
   if (key === 'home') { A.pending = undefined; A.tT = 0; return; }
   A.pending = key; A.tT = 1;
@@ -394,6 +394,59 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.getAttribute
 menu.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
   sfx.click(); go(b.dataset.go); if (innerWidth < 900) { setMenu(false); menuBtn.focus(); }
 }));
+
+
+/* ------------------------------------------------------------- accessibility
+   The pages are drawn on the canvas, so their text and buttons are mirrored here as real DOM: a skip link, an announcement
+   when a page opens, the page text for screen readers, and real buttons for every on-canvas link (case studies, galleries, music). */
+const PG_NAME = { about: 'About me', yellow: 'UX projects', lime: 'Digital illustrations', mint: '3D world', orange: 'Music', contact: 'Contact details' };
+const PG_TEXT = {
+  about: "Hello there, I'm Shreyash Litoria, a 3D artist and a UX designer. A little about me: Hey, I'm Shreyash, a designer and 3D enthusiast who loves bringing ideas to life. Off the clock I'm playing basketball, cooking something new, tending my plants or lost in music. The best ideas come from staying curious and creating for the joy of it.",
+  yellow: 'Why I think. I turn observations about people into thoughtful, user experience. I care about the little details, the stories behind them, and making complex things feel simple. Curious by nature. Driven by people. Four case studies are listed in the page controls.',
+  lime: 'Now lets add some colors. A collection of illustrations that capture my observations, ideas and everyday stories. Use the page controls to open the gallery.',
+  mint: 'Adding some depth would look interesting. A collection of 3D explorations across environments, products, motion and visual stories. Use the page controls to open the 3D works gallery.',
+  orange: 'The music I live in. Late-night thoughts, heavy bass, and songs that stay with me. Music keeps me grounded and fuels the things I create. Favourite artists: Juice WRLD, XXXTENTACION, Russ, Lithe. My moods: emo rap, alt R and B, indie, late nights. A six-track player and a link to my Spotify playlist are in the page controls.',
+};
+const pgEl = $('#pg'), pgH = $('#pg-h'), pgTxt = $('#pg-text'), pgBtns = $('#pg-btns'), liveEl = $('#live');
+const say = (msg) => { liveEl.textContent = ''; setTimeout(() => { liveEl.textContent = msg; }, 60); };
+const BG_INERT = ['#skip', '#keynav', '#menu-btn', '#sound-btn', '#back', '#hint', '#pg', '#gl'];
+function setBgInert(on) { BG_INERT.forEach((s) => { const el = document.querySelector(s); if (el) el.inert = on; }); }
+$('#skip').addEventListener('click', (e) => { e.preventDefault(); const b = keynav.querySelector('button'); if (b) b.focus({ preventScroll: true }); });
+const pgButton = (label, run) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pgb'; b.textContent = label; b.addEventListener('click', () => { ensureAudio(); sfx.click(); run(b); }); return b; };
+let pgMusic = null, pgAnnouncedTrack = -1;
+function musicSync() {
+  if (!pgMusic) return;
+  const T = TRACKS[trackI], playing = soundOn && !song.paused, dur = isFinite(song.duration) && song.duration > 0 ? song.duration : T.dur;
+  pgMusic.play.textContent = playing ? 'Pause' : 'Play'; pgMusic.play.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + T.title + ' by ' + T.artist);
+  pgMusic.like.setAttribute('aria-pressed', liked.has(trackI)); pgMusic.like.textContent = liked.has(trackI) ? '♥ Liked' : '♡ Like';
+  if (document.activeElement !== pgMusic.seek) pgMusic.seek.value = String(Math.round(Math.min(1, song.currentTime / dur) * 1000));
+  pgMusic.seek.setAttribute('aria-valuetext', fmtT(song.currentTime) + ' of ' + fmtT(dur));
+  if (pgAnnouncedTrack !== trackI) { if (pgAnnouncedTrack !== -1) say('Now on: ' + T.title + ' by ' + T.artist); pgAnnouncedTrack = trackI; }
+}
+['play', 'pause', 'loadedmetadata', 'ended'].forEach((ev) => song.addEventListener(ev, musicSync));
+let lastTU = 0; song.addEventListener('timeupdate', () => { const n = performance.now(); if (n - lastTU > 900) { lastTU = n; musicSync(); } });
+function pgBuild(key) {
+  pgH.textContent = PG_NAME[key] || key; pgTxt.textContent = PG_TEXT[key] || (key === 'contact' ? CONFIG.contact.join('. ') : ''); pgBtns.replaceChildren(); pgBtns.setAttribute('aria-label', (PG_NAME[key] || key) + ' controls'); pgMusic = null;
+  if (key === 'yellow') CASES.forEach((c, i) => pgBtns.append(pgButton('Open case study: ' + c.title, () => openCase(i))));
+  else if (key === 'lime') pgBtns.append(pgButton('Open the illustrations gallery', () => openGallery(0, 'illus')));
+  else if (key === 'mint') pgBtns.append(pgButton('Open the 3D works gallery', () => openGallery(0, 'works')));
+  else if (key === 'orange') {
+    const prev = pgButton('Previous track', () => { prevSong(); musicSync(); }), play = pgButton('Play', () => { toggleSong(); setTimeout(musicSync, 80); }), next = pgButton('Next track', () => { setTrack(trackI + 1); musicSync(); });
+    const like = pgButton('Like', () => { liked.has(trackI) ? liked.delete(trackI) : liked.add(trackI); S.dirty = true; musicSync(); });
+    const seek = document.createElement('input'); seek.type = 'range'; seek.min = '0'; seek.max = '1000'; seek.value = '0'; seek.setAttribute('aria-label', 'Seek within the current track');
+    seek.addEventListener('input', () => { seekSong(+seek.value / 1000); musicSync(); });
+    const list = pgButton('Open my Spotify playlist (new tab)', () => { const u = CONFIG.links.playlist; if (u && u !== '#') window.open(u, '_blank', 'noopener'); });
+    pgBtns.append(prev, play, next, like, seek, list); pgMusic = { prev, play, next, like, seek }; pgAnnouncedTrack = trackI; musicSync();
+  }
+}
+let pgKey = null;
+function pgSync() {
+  if (S.on && S.cur) {
+    if (S.cur === pgKey) return; pgKey = S.cur; pgBuild(S.cur); pgEl.hidden = false;
+    say((PG_NAME[S.cur] || S.cur) + ' page opened. ' + (pgTxt.textContent || ''));
+    const ae = document.activeElement; if (ae && ae.closest && ae.closest('#keynav')) setTimeout(() => { const f = pgBtns.querySelector('button, input'); if (f) f.focus({ preventScroll: true }); }, 200);
+  } else if (pgKey) { pgKey = null; pgEl.hidden = true; pgMusic = null; say('Back at the console.'); }
+}
 
 /* ------------------------------------------------------------- input */
 function contentMax() { return Math.max(0, pageHeight(S.cur) - CH); }
@@ -812,9 +865,9 @@ function galShow(i, dir) {
 }
 function openGallery(i = 0, kind = 'illus') {
   GAL = GALS[kind] || GALS.illus; galCache = []; galEl.setAttribute('aria-label', GAL.label);
-  galLast = document.activeElement; galOpen = true; galEl.classList.add('open'); galEl.setAttribute('aria-hidden', 'false'); galShow(i); document.body.classList.add('gal-open'); S.hoverLink = null; galKind = kind; pushRoute('#/' + (kind === 'works' ? '3d' : 'illustrations') + '/' + (i + 1)); setTimeout(() => $('#gal-close').focus({ preventScroll: true }), 60);
+  galLast = document.activeElement; galOpen = true; galEl.classList.add('open'); galEl.setAttribute('aria-hidden', 'false'); galShow(i); document.body.classList.add('gal-open'); setBgInert(true); S.hoverLink = null; galKind = kind; pushRoute('#/' + (kind === 'works' ? '3d' : 'illustrations') + '/' + (i + 1)); setTimeout(() => $('#gal-close').focus({ preventScroll: true }), 60);
 }
-function closeGallery() { if (galOpen) pushRoute('#/' + (galKind === 'works' ? '3d' : 'illustrations')); galClearSlots(); if (galLast && galLast.focus) galLast.focus({ preventScroll: true }); galOpen = false; galEl.classList.remove('open'); galEl.setAttribute('aria-hidden', 'true'); document.body.classList.remove('gal-open'); }
+function closeGallery() { setBgInert(false); if (galOpen) pushRoute('#/' + (galKind === 'works' ? '3d' : 'illustrations')); galClearSlots(); if (galLast && galLast.focus) galLast.focus({ preventScroll: true }); galOpen = false; galEl.classList.remove('open'); galEl.setAttribute('aria-hidden', 'true'); document.body.classList.remove('gal-open'); }
 const galGo = (d) => { if (!galOpen || galBusy) return; const n = galIdx + d; if (n < 0 || n >= GAL.count) return; sfx.click(); galShow(n, d); };
 galNext.addEventListener('click', (e) => { e.stopPropagation(); galGo(1); });
 galPrev.addEventListener('click', (e) => { e.stopPropagation(); galGo(-1); });
@@ -838,8 +891,9 @@ const caseEl = $('#case'), caseBody = $('#case-body'), caseCard = caseEl.querySe
 let caseOpen = false, caseI = 0, caseLast = null, ovFrame = 0, shadowTick = 0;
 const caseLb = $('#case-lb'), lbImg = caseLb.querySelector('img'); let lbList = [], lbI = 0;
 function lbShow(i) { lbI = (i + lbList.length) % lbList.length; lbImg.src = 'pages/ux/' + lbList[lbI][0] + '.webp'; lbImg.alt = lbList[lbI][1]; $('#case-lb-cap').textContent = lbList[lbI][1] + '  ·  ' + (lbI + 1) + ' / ' + lbList.length; }
-function lbOpen(list, i) { lbList = list; caseLb.classList.add('open'); caseLb.setAttribute('aria-hidden', 'false'); lbShow(i); $('#case-lb-close').focus({ preventScroll: true }); }
-function lbClose() { caseLb.classList.remove('open'); caseLb.setAttribute('aria-hidden', 'true'); lbImg.removeAttribute('src'); }
+let lbFrom = null;
+function lbOpen(list, i) { lbFrom = document.activeElement; caseCard.inert = true; lbList = list; caseLb.classList.add('open'); caseLb.setAttribute('aria-hidden', 'false'); lbShow(i); $('#case-lb-close').focus({ preventScroll: true }); }
+function lbClose() { const wasOpen = caseLb.classList.contains('open'); caseCard.inert = false; if (wasOpen && lbFrom && lbFrom.focus && caseOpen) lbFrom.focus({ preventScroll: true }); caseLb.classList.remove('open'); caseLb.setAttribute('aria-hidden', 'true'); lbImg.removeAttribute('src'); }
 $('#case-lb-close').addEventListener('click', lbClose); $('#case-lb-prev').addEventListener('click', () => lbShow(lbI - 1)); $('#case-lb-next').addEventListener('click', () => lbShow(lbI + 1));
 caseLb.addEventListener('click', (e) => { if (e.target === caseLb) lbClose(); });
 addEventListener('keydown', (e) => { if (!caseLb.classList.contains('open')) return; e.stopImmediatePropagation(); if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowRight') lbShow(lbI + 1); else if (e.key === 'ArrowLeft') lbShow(lbI - 1); }, true);
@@ -862,11 +916,11 @@ function caseRender(i) {
 }
 function openCase(i) {
   const was = caseOpen; caseLast = document.activeElement; caseRender(i);
-  if (!caseOpen) { caseOpen = true; caseEl.classList.add('open'); caseEl.setAttribute('aria-hidden', 'false'); document.body.classList.add('gal-open'); S.hoverLink = null; setTimeout(() => $('#case-close').focus({ preventScroll: true }), 60); }
+  if (!caseOpen) { caseOpen = true; caseEl.classList.add('open'); caseEl.setAttribute('aria-hidden', 'false'); document.body.classList.add('gal-open'); setBgInert(true); S.hoverLink = null; setTimeout(() => $('#case-close').focus({ preventScroll: true }), 60); }
   pushRoute('#/ux/' + CASES[i].id, false, was);
 }
 function closeCase(silent) {
-  if (!caseOpen) return; lbClose(); caseOpen = false; caseEl.classList.remove('open'); caseEl.setAttribute('aria-hidden', 'true'); document.body.classList.remove('gal-open');
+  if (!caseOpen) return; lbClose(); setBgInert(false); caseOpen = false; caseEl.classList.remove('open'); caseEl.setAttribute('aria-hidden', 'true'); document.body.classList.remove('gal-open');
   if (caseLast && caseLast.focus) caseLast.focus({ preventScroll: true }); if (!silent) pushRoute('#/ux');
 }
 const caseGo = (d) => { const n = caseI + d; if (n < 0 || n >= CASES.length) return; sfx.click(); caseRender(n); pushRoute('#/ux/' + CASES[n].id, false, true); };
