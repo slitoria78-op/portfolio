@@ -158,3 +158,5 @@ body.gal-open #hint,body.gal-open #menu-btn,body.gal-open #menu{opacity:0;pointe
   #case-lb-close{top:8px;right:8px}
   #case-lb p{font-size:14px;padding:0 60px;text-align:center}
 }
+/* phones: gallery arrows meet the 44px+ touch-target guideline */
+@media (max-width:640px){#gal-prev,#gal-next{width:52px;height:52px;aspect-ratio:auto;margin-top:-26px}#gal-close{width:52px;height:52px;aspect-ratio:auto}}
