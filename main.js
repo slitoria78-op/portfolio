@@ -14,6 +14,17 @@ const CONFIG = {
   pageLinks: {"about": [{"id": "close", "x": 0.879, "y": 0.04, "w": 0.076, "h": 0.066}], "mint": [{"id": "close", "x": 0.8693, "y": 0.0438, "w": 0.0675, "h": 0.0525}, {"id": "explore3d", "x": 0.5043, "y": 0.9038, "w": 0.3643, "h": 0.0388}], "lime": [{"id": "close", "x": 0.8696, "y": 0.0364, "w": 0.0681, "h": 0.0436}, {"id": "exploreIllus", "x": 0.6774, "y": 0.9207, "w": 0.1906, "h": 0.0312}], "orange": [{"id": "close", "x": 0.87, "y": 0.043, "w": 0.069, "h": 0.053}, {"id": "play", "x": 0.769, "y": 0.5215, "w": 0.0757, "h": 0.059}, {"id": "prev", "x": 0.685, "y": 0.5215, "w": 0.06, "h": 0.059}, {"id": "next", "x": 0.872, "y": 0.5215, "w": 0.06, "h": 0.059}, {"id": "seek", "x": 0.2368, "y": 0.5455, "w": 0.4147, "h": 0.03}, {"id": "heart", "x": 0.884, "y": 0.4555, "w": 0.045, "h": 0.04}, {"id": "playlist", "x": 0.0526, "y": 0.8975, "w": 0.896, "h": 0.075}], "yellow": [{"id": "close", "x": 0.868, "y": 0.047, "w": 0.07, "h": 0.06}, {"id": "vrcpr", "x": 0.05, "y": 0.645, "w": 0.89, "h": 0.046}, {"id": "jktyre", "x": 0.05, "y": 0.722, "w": 0.89, "h": 0.046}, {"id": "aqi", "x": 0.05, "y": 0.8, "w": 0.89, "h": 0.046}]},
   links: { vrcpr: '#', jktyre: '#', aqi: '#', explore3d: '#', playlist: 'https://open.spotify.com/playlist/37i9dQZF1EJI58TncGduRN', exploreIllus: '#', email: 'mailto:slitoria78@gmail.com', instagram: 'https://www.instagram.com/vincent_de_shrey', linkedin: 'https://www.linkedin.com/in/shreyash-litoria-b2b160229', otherPortfolio: 'https://shreyashlitoria.framer.website', resume: 'Shreyash_Litoria_Resume.pdf' },   // TODO: real URLs ('#' = not linked yet)                       // TODO: real URL of the VR-CPR Training Game
   contact: ['EMAIL: slitoria78@gmail.com', 'RESUME: PDF download', 'INSTAGRAM: @vincent_de_shrey', 'LINKEDIN: /in/shreyash-litoria-b2b160229', 'MY OTHER PORTFOLIO: shreyashlitoria.framer.website'],
+  experience: [   // from the resume (wording tidied); newest first
+    ['Associate Creative Consultant', 'EY GDS', "Sept '26 \u2013 present", 'Creating layouts and flows for ILTs and SAPs, and working as a UX designer on user flows and storyboard visuals.'],
+    ['3D Artist and Design Intern', 'Digital Jalebi Labs', "Jan '26 \u2013 July '26", 'An experimental design studio working on mixed reality games and immersive technologies. Built environments in Blender and optimised them for Unity, and designed user flows and storyboard visuals as a UX designer.'],
+    ['System Design Intern', 'J.K. Tyre R&D Center, Raghupati Singhania Centre of Excellence (RPSCoE)', "Sept '25 \u2013 Nov '25", "A systematic study of RPSCoE's employee behaviour and tyre development, observing practices to find issues that could benefit the organisation."],
+    ['Motion Graphic and Graphic Design Intern', 'Ambitio', "Apr '25 \u2013 July '25", 'An ed-tech start-up for students planning to study abroad. Created and produced motion graphics for multiple website versions and applications, tailored to different user groups.'],
+    ['Freelance Graphic Designer \u2013 Song cover', 'Pallavi Kiragi: Retro Fever', "Mar '25 \u2013 Apr '25", 'Led the design of an album cover with a budding music producer and SFX designer; the artwork launched as the official album art on Spotify, Amazon Music and Apple Music.'],
+    ['Graphic Design and 3-D Visualizer Intern', 'Studio Veda', "Nov '24 \u2013 Dec '24", "An interior design studio focused on sustainability. Set up the studio's colours and visual elements."],
+    ['Graphic Design Intern', 'Padhai Paisa', "Aug '24 \u2013 Oct '24", 'A gaming platform. Made graphics to lift follower count and social media performance, and worked with the UI/UX team to get the website live.'],
+    ['Graphic Design and UX Intern', 'The Design Cart', "May '24 \u2013 Aug '24", 'A design solutions agency. Made graphics for social media that grew followers and improved analytics, and strengthened its online presence with photography and image editing.'],
+    ['Freelance Graphic Designer', 'Independent', "Nov '23 \u2013 Jan '24", 'Designed a newspaper supplement, its front cover and the accompanying logo.'],
+  ],
   contactRows: [['email', 'EMAIL', 'slitoria78@gmail.com'], ['resume', 'RESUME', 'Download my resume (PDF)'], ['linkedin', 'LINKEDIN', '/in/shreyash-litoria-b2b160229'], ['otherPortfolio', 'MY OTHER PORTFOLIO', 'shreyashlitoria.framer.website'], ['instagram', 'INSTAGRAM', '@vincent_de_shrey']],
   // which console key opens which page
   labels: { a_day_in_my_life: 'UX Projects', spotify: 'Music', pen: 'Digital Illustrations', BLENDER_LOGO001: '3D World', about_me: 'About Me', knob: 'Dial · turn to scroll' },   // tooltip / accessible names (match the page titles)
@@ -35,8 +46,9 @@ const PAGES = {
   orange: { src: 'pages/orange.webp' },
   yellow: { src: 'pages/yellow.webp', links: [{ id: 'vrcpr', x: 0.048, y: 0.555, w: 0.38, h: 0.045 }] },
   contact:{ src: null },
+  experience:{ src: null },
 };
-const MENU_ACTIVE = { null: 'home', about: 'about', orange: 'orange', lime: 'lime', contact: 'contact' };
+const MENU_ACTIVE = { null: 'home', about: 'about', orange: 'orange', lime: 'lime', contact: 'contact', experience: 'experience' };
 
 /* ------------------------------------------------------------------- setup */
 const $ = (s) => document.querySelector(s);
@@ -151,6 +163,7 @@ const PAGE_DEF = {
   orange: { bg: '#eb8600', h: 1.28 },
   yellow: { bg: '#f2ff00', h: 1.45 },
   contact: { bg: '#ff9ccf', h: 0.9 },
+  experience: { bg: '#b8a9ff', h: 0 },
 };
 const COPY = {
   intro: 'Hey, I’m Shreyash — a designer, 3D enthusiast, and a curious mind who loves bringing ideas to life. When I’m not designing or experimenting with visuals, you’ll probably find me playing basketball, cooking something new, tending to my plants, or lost in music. I believe the best ideas come from staying curious and creating just for the joy of it.',
@@ -191,6 +204,12 @@ function buildPage(key) {
       text('FIND MORE OF MY THINKING AND SOLVING WORK :', 56, 700, 24, { lh: 1.3 });
       c.font = `700 60px ${MONO}`; const lw = c.measureText('VR-CPR Training Game').width;
       c.fillText('VR-CPR Training Game', X, y); links.push({ id: 'vrcpr', x: X, y: y - 62, w: lw, h: 80 }); y += 60;
+    } else if (key === 'experience') {
+      text('EXPERIENCE', 70, 700, 30, { lh: 1.25 });
+      CONFIG.experience.forEach(([role, org, dates, sum], i) => {
+        if (i) { c.fillRect(X, y - 30, MAXW, 3); y += 18; }
+        text(role, 48, 700, 4, { lh: 1.3 }); text(org + '  \u00b7  ' + dates, 32, 500, 10, { lh: 1.35 }); text(sum, 36, 500, 44, { lh: 1.45 });
+      });
     } else if (key === 'contact') {
       text('CONTACT DETAILS', 70, 700, 60, { lh: 1.25 });
       const PH = 114, GAP = 18, pill = (x, y0, w, h) => { const r = h / 2; c.beginPath(); c.moveTo(x + r, y0); c.lineTo(x + w - r, y0); c.arc(x + w - r, y0 + r, r, -Math.PI / 2, Math.PI / 2); c.lineTo(x + r, y0 + h); c.arc(x + r, y0 + r, r, Math.PI / 2, Math.PI * 1.5); c.closePath(); };
@@ -407,7 +426,7 @@ menu.querySelectorAll('button').forEach((b) => b.addEventListener('click', () =>
 /* ------------------------------------------------------------- accessibility
    The pages are drawn on the canvas, so their text and buttons are mirrored here as real DOM: a skip link, an announcement
    when a page opens, the page text for screen readers, and real buttons for every on-canvas link (case studies, galleries, music). */
-const PG_NAME = { about: 'About me', yellow: 'UX projects', lime: 'Digital illustrations', mint: '3D world', orange: 'Music', contact: 'Contact details' };
+const PG_NAME = { about: 'About me', yellow: 'UX projects', lime: 'Digital illustrations', mint: '3D world', orange: 'Music', contact: 'Contact details', experience: 'Experience' };
 const PG_TEXT = {
   about: "Hello there, I'm Shreyash Litoria, a 3D artist and a UX designer. A little about me: Hey, I'm Shreyash, a designer and 3D enthusiast who loves bringing ideas to life. Off the clock I'm playing basketball, cooking something new, tending my plants or lost in music. The best ideas come from staying curious and creating for the joy of it.",
   yellow: 'Why I think. I turn observations about people into thoughtful, user experience. I care about the little details, the stories behind them, and making complex things feel simple. Curious by nature. Driven by people. Four case studies are listed in the page controls.',
@@ -435,7 +454,7 @@ function musicSync() {
 ['play', 'pause', 'loadedmetadata', 'ended'].forEach((ev) => song.addEventListener(ev, musicSync));
 let lastTU = 0; song.addEventListener('timeupdate', () => { const n = performance.now(); if (n - lastTU > 900) { lastTU = n; musicSync(); } });
 function pgBuild(key) {
-  pgH.textContent = PG_NAME[key] || key; pgTxt.textContent = PG_TEXT[key] || (key === 'contact' ? CONFIG.contact.join('. ') : ''); pgBtns.replaceChildren(); pgBtns.setAttribute('aria-label', (PG_NAME[key] || key) + ' controls'); pgMusic = null;
+  pgH.textContent = PG_NAME[key] || key; pgTxt.textContent = PG_TEXT[key] || (key === 'contact' ? CONFIG.contact.join('. ') : key === 'experience' ? 'Experience, newest first. ' + CONFIG.experience.map(([r, o, d, s]) => r + ', ' + o + ', ' + d + '. ' + s).join(' ') : ''); pgBtns.replaceChildren(); pgBtns.setAttribute('aria-label', (PG_NAME[key] || key) + ' controls'); pgMusic = null;
   if (key === 'yellow') CASES.forEach((c, i) => pgBtns.append(pgButton('Open case study: ' + c.title, () => openCase(i))));
   else if (key === 'lime') pgBtns.append(pgButton('Open the illustrations gallery', () => openGallery(0, 'illus')));
   else if (key === 'mint') pgBtns.append(pgButton('Open the 3D works gallery', () => openGallery(0, 'works')));
@@ -940,8 +959,8 @@ caseEl.addEventListener('click', (e) => { if (e.target === caseEl) closeCase(); 
 caseEl.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
 addEventListener('keydown', (e) => { if (!caseOpen) return; if (e.key === 'Escape') { e.stopPropagation(); closeCase(); } else if (e.key === 'ArrowRight') caseGo(1); else if (e.key === 'ArrowLeft') caseGo(-1); });
 /* routing: #/ux, #/ux/<project>, #/music, #/illustrations[/n], #/3d[/n], #/about ; back / forward step through them */
-const SLUG = { yellow: 'ux', orange: 'music', lime: 'illustrations', mint: '3d', about: 'about' };
-const SLUG_KEY = { ux: 'yellow', music: 'orange', illustrations: 'lime', '3d': 'mint', about: 'about' };
+const SLUG = { yellow: 'ux', orange: 'music', lime: 'illustrations', mint: '3d', about: 'about', contact: 'contact', experience: 'experience' };
+const SLUG_KEY = { ux: 'yellow', music: 'orange', illustrations: 'lime', '3d': 'mint', about: 'about', contact: 'contact', experience: 'experience' };
 function pushRoute(h, section, replace) {
   try {
     if (location.hash === h || (section && location.hash.startsWith(h + '/'))) return;
