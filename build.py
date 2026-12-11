@@ -25,7 +25,7 @@ SITE = os.environ.get('SITE_URL') or ('https://' + os.environ['VERCEL_PROJECT_PR
 html = html.replace('{{SITE}}', SITE.rstrip('/'))
 open(f'{D}/index.html', 'w').write(html)
 # assets actually referenced by the app
-keep = ['og.jpg', 'favicon.svg', 'camera.json', 'models/scene.json', 'models/table.json', 'models/rocks.json', 'models/plane.json', 'models/fantasy-sky.webp']
+keep = ['Shreyash_Litoria_Resume.pdf', 'og.jpg', 'favicon.svg', 'camera.json', 'models/scene.json', 'models/table.json', 'models/rocks.json', 'models/plane.json', 'models/fantasy-sky.webp']
 keep += [f'models/{n}.mp3' for n in ['robbery', 'lucid-dreams', 'innerbloom', 'eastside', 'treat-you-better', 'ride']]
 keep += ['pages/about-v2.webp', 'pages/lime-v2.webp', 'pages/mint-v2.webp', 'pages/yellow-v2.webp', 'pages/orange-v3.webp']
 for dp in ['pages/illus', 'pages/works', 'pages/ux', 'videos']:
