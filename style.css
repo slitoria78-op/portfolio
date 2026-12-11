@@ -131,3 +131,30 @@ body.gal-open #hint,body.gal-open #menu-btn,body.gal-open #menu{opacity:0;pointe
 .pgb[aria-pressed="true"]{background:#fff;color:#0e1c2a}
 .pgb:focus-visible,#pg-btns input:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px rgba(14,28,42,.6)}
 #pg-btns input[type=range]{width:min(60vw,260px);accent-color:#fff}
+
+/* ---- phones: the case study becomes a full-height sheet with readable type and large touch targets ---- */
+@media (max-width:640px){
+  #case{align-items:stretch;justify-content:stretch}
+  .case-card{width:100vw;height:100vh;height:100dvh;max-width:none;border-radius:0;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  .case-card header{position:sticky;top:0;background:#f2ff00;z-index:2;padding-bottom:6px}
+  #case-close{width:48px;height:48px;background:#0a0a0a;color:#f2ff00}
+  .case-pill{font-size:13px;padding:9px 14px}
+  .case-card h2{font-size:26px;line-height:1.15;margin:12px 0 10px}
+  #case-body{padding-right:4px}
+  #case-body h3{font-size:14px;letter-spacing:.06em}
+  #case-body p{font-size:16px;line-height:1.6}
+  #case-body ul{font-size:16px;padding-left:22px}
+  #case-body blockquote{font-size:16px}
+  .case-meta p{font-size:14px}
+  .case-link{font-size:15px;padding:14px 20px;min-height:44px;display:inline-flex;align-items:center}
+  .case-figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .case-fig span{font-size:13px;padding:8px 10px}
+  .case-card footer{padding-bottom:4px}
+  .case-card footer button{min-height:48px;min-width:48px;font-size:14px;padding:12px 18px}
+  #case-lb{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+  #case-lb button{width:52px;height:52px}
+  #case-lb-prev{left:6px;top:auto;bottom:18px;transform:none}
+  #case-lb-next{right:6px;top:auto;bottom:18px;transform:none}
+  #case-lb-close{top:8px;right:8px}
+  #case-lb p{font-size:14px;padding:0 60px;text-align:center}
+}

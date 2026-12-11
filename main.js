@@ -98,14 +98,41 @@ function portraitK() { const a = innerWidth / innerHeight; return Math.min(1, Ma
 function focusDist() { const ph = Math.min(1, Math.max(0, (560 - innerWidth) / 140)) * Math.sqrt(portraitK()); return FOCUS_DIST * (1 - 0.58 * ph); }   // narrow phones in portrait: lean in less so the whole open screen fits the width (tablets/desktop unchanged)
 function homeLean() { return 15 * Math.sqrt(portraitK()); }                  // phones: start closer so the console fills the width
 const MOVE = 0.22;   // fraction of the original dolly that is kept (smaller = calmer camera)
+/* Portrait screens (phones, tablets held upright): instead of fixed zoom constants, solve the dolly + shift that fits the whole console
+   (or, while a page is open, the screen) inside the viewport for the actual aspect ratio. Desktop / landscape are untouched (weight 0). */
+function fitWeight() { const a = innerWidth / innerHeight; return Math.min(1, Math.max(0, (1.05 - a) / 0.3)); }
+const _fd = new THREE.Vector3(); let fitBox = null; const fitHome = [], fitScr = [];
+for (let i = 0; i < 8; i++) fitHome.push(new THREE.Vector3()); for (let i = 0; i < 4; i++) fitScr.push(new THREE.Vector3());
+function fitPoints() {
+  if (!fitBox) { consoleRig.updateWorldMatrix(true, true); fitBox = new THREE.Box3().setFromObject(consoleRig); }
+  let k = 0; for (const x of [fitBox.min.x, fitBox.max.x]) for (const y of [fitBox.min.y, fitBox.max.y]) for (const z of [fitBox.min.z, fitBox.max.z]) fitHome[k++].set(x, y, z);
+  screenMesh.updateWorldMatrix(true, false); k = 0;
+  for (const sx_ of [-0.5, 0.5]) for (const sy_ of [-0.5, 0.5]) fitScr[k++].set(sx_ * SCREEN.w, sy_ * SCREEN.h, 0).applyMatrix4(screenMesh.matrixWorld);
+}
+function fitSolve(p, f, u, right) {
+  fitPoints();
+  const tY = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), tX = tY * camera.aspect;
+  const solve = (pts, limX, yTarget, limY) => {
+    const c = pts.map((P) => { _fd.copy(P).sub(p); return [_fd.dot(right), _fd.dot(u), _fd.dot(f)]; });
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z = 0; for (const [x, y, zz] of c) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); z += zz / c.length; }
+    const xc = (x0 + x1) / 2, yc = (y0 + y1) / 2; let lean = 1e9;
+    for (const [x, y, zz] of c) lean = Math.min(lean, zz - Math.max(Math.abs(x - xc) / (tX * limX), Math.abs(y - yc) / (tY * limY)));
+    return { lean, sx: xc, sy: yc - yTarget * tY * (z - lean) };
+  };
+  const H = solve(fitHome, 0.90, 0.0, 0.80), S = solve(fitScr, 0.93, 0.30, 0.55), k = A.focus;
+  return { lean: H.lean + (S.lean - H.lean) * k, sx: H.sx + (S.sx - H.sx) * k, sy: H.sy + (S.sy - H.sy) * k };
+}
 function applyCamera(t, parallax) {
   const n = CAM.pos.length - 1, x = Math.min(Math.max(t, 0), 1) * n, i = Math.min(Math.floor(x), n - 1), k = x - i;
   const L = (a) => new THREE.Vector3().fromArray(a[i]).lerp(new THREE.Vector3().fromArray(a[i + 1]), k);
   _p.copy(L(CAM.pos)); _p.lerpVectors(new THREE.Vector3().fromArray(CAM.pos[n]), _p, MOVE); _f.copy(L(CAM.fwd)).normalize(); _u.copy(L(CAM.up)).normalize();
-  _p.addScaledVector(_f, homeLean() + focusDist() * A.focus).addScaledVector(_u, 1.0 * A.focus);   // lean in on the screen while a page is open
+  const right = new THREE.Vector3().crossVectors(_f, _u).normalize();
+  let lean = homeLean() + focusDist() * A.focus, lift = 1.0 * A.focus, shX = 0, shY = 0;
+  const wFit = fitWeight() * Math.min(1, Math.max(0, (A.t - 0.35) / 0.55));
+  if (wFit > 0.001 && consoleRig) { const F = fitSolve(_p, _f, _u, right); lean += (F.lean - lean) * wFit; lift *= 1 - wFit; shX = F.sx * wFit; shY = F.sy * wFit; }
+  _p.addScaledVector(_f, lean).addScaledVector(_u, lift).addScaledVector(right, shX).addScaledVector(_u, shY);   // lean in on the screen while a page is open
   camera.position.copy(_p);
   camera.up.copy(_u);
-  const right = new THREE.Vector3().crossVectors(_f, _u).normalize();
   camera.position.addScaledVector(right, parallax.x * 0.12).addScaledVector(_u, parallax.y * 0.08);
   camera.lookAt(_p.clone().add(_f).addScaledVector(right, parallax.x * 0.12).addScaledVector(_u, parallax.y * 0.08));
 }
@@ -937,7 +964,7 @@ function caseRender(i) {
     for (const t of d.p || []) sec.append(el('p', '', t));
     for (const t of d.q || []) sec.append(el('blockquote', '', t));
     if (d.b) { const ul = el('ul'); for (const t of d.b) ul.append(el('li', '', t)); sec.append(ul); }
-    if (d.img) { const g = el('div', 'case-figs'); d.img.forEach(([f, cap], j) => { const b = el('button', 'case-fig'); b.type = 'button'; b.setAttribute('aria-label', 'View larger: ' + cap); const im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = cap; im.src = 'pages/ux/' + f + '.webp'; b.append(im, el('span', '', cap)); b.addEventListener('click', () => { sfx.click(); lbOpen(d.img, j); }); g.append(b); }); sec.append(g); }
+    if (d.img) { const g = el('div', 'case-figs'); d.img.forEach(([f, cap], j) => { const b = el('button', 'case-fig'); b.type = 'button'; b.setAttribute('aria-label', 'View larger: ' + cap); const im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = 'pages/ux/' + f + '.webp'; b.append(im, el('span', '', cap)); b.addEventListener('click', () => { sfx.click(); lbOpen(d.img, j); }); g.append(b); }); sec.append(g); }
     caseBody.append(sec);
   }
   if (c.link) { const a = document.createElement('a'); a.href = c.link.href; a.target = '_blank'; a.rel = 'noopener'; a.className = 'case-link'; a.textContent = c.link.label; caseBody.append(a); }
