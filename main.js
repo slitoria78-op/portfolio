@@ -12,8 +12,9 @@ const CONFIG = {
   // Drop in a new designed screen: pageImages: { yellow: 'pages/yellow-v2.png' } (and pageLinks for clickable areas). Empty = built-in live text.
   pageImages: { about: 'pages/about-v2.webp', mint: 'pages/mint-v2.webp', lime: 'pages/lime-v2.webp', yellow: 'pages/yellow-v2.webp', orange: 'pages/orange-v3.webp' },
   pageLinks: {"about": [{"id": "close", "x": 0.879, "y": 0.04, "w": 0.076, "h": 0.066}], "mint": [{"id": "close", "x": 0.8693, "y": 0.0438, "w": 0.0675, "h": 0.0525}, {"id": "explore3d", "x": 0.5043, "y": 0.9038, "w": 0.3643, "h": 0.0388}], "lime": [{"id": "close", "x": 0.8696, "y": 0.0364, "w": 0.0681, "h": 0.0436}, {"id": "exploreIllus", "x": 0.6774, "y": 0.9207, "w": 0.1906, "h": 0.0312}], "orange": [{"id": "close", "x": 0.87, "y": 0.043, "w": 0.069, "h": 0.053}, {"id": "play", "x": 0.769, "y": 0.5215, "w": 0.0757, "h": 0.059}, {"id": "prev", "x": 0.685, "y": 0.5215, "w": 0.06, "h": 0.059}, {"id": "next", "x": 0.872, "y": 0.5215, "w": 0.06, "h": 0.059}, {"id": "seek", "x": 0.2368, "y": 0.5455, "w": 0.4147, "h": 0.03}, {"id": "heart", "x": 0.884, "y": 0.4555, "w": 0.045, "h": 0.04}, {"id": "playlist", "x": 0.0526, "y": 0.8975, "w": 0.896, "h": 0.075}], "yellow": [{"id": "close", "x": 0.868, "y": 0.047, "w": 0.07, "h": 0.06}, {"id": "vrcpr", "x": 0.05, "y": 0.645, "w": 0.89, "h": 0.046}, {"id": "jktyre", "x": 0.05, "y": 0.722, "w": 0.89, "h": 0.046}, {"id": "aqi", "x": 0.05, "y": 0.8, "w": 0.89, "h": 0.046}]},
-  links: { vrcpr: '#', jktyre: '#', aqi: '#', explore3d: '#', playlist: 'https://open.spotify.com/playlist/37i9dQZF1EJI58TncGduRN', exploreIllus: '#' },   // TODO: real URLs ('#' = not linked yet)                       // TODO: real URL of the VR-CPR Training Game
-  contact: ['EMAIL   : your@email.com', 'INSTAGRAM : @yourhandle', 'LINKEDIN  : /in/yourname', 'BEHANCE   : /yourname'], // placeholders
+  links: { vrcpr: '#', jktyre: '#', aqi: '#', explore3d: '#', playlist: 'https://open.spotify.com/playlist/37i9dQZF1EJI58TncGduRN', exploreIllus: '#', email: 'mailto:slitoria78@gmail.com', instagram: 'https://www.instagram.com/vincent_de_shrey', linkedin: 'https://www.linkedin.com/in/shreyash-litoria-b2b160229', otherPortfolio: 'https://shreyashlitoria.framer.website' },   // TODO: real URLs ('#' = not linked yet)                       // TODO: real URL of the VR-CPR Training Game
+  contact: ['EMAIL: slitoria78@gmail.com', 'INSTAGRAM: @vincent_de_shrey', 'LINKEDIN: /in/shreyash-litoria-b2b160229', 'MY OTHER PORTFOLIO: shreyashlitoria.framer.website'],
+  contactRows: [['email', 'EMAIL', 'slitoria78@gmail.com'], ['instagram', 'INSTAGRAM', '@vincent_de_shrey'], ['linkedin', 'LINKEDIN', '/in/shreyash-litoria-b2b160229'], ['otherPortfolio', 'MY OTHER PORTFOLIO', 'shreyashlitoria.framer.website']],
   // which console key opens which page
   labels: { a_day_in_my_life: 'UX Projects', spotify: 'Music', pen: 'Digital Illustrations', BLENDER_LOGO001: '3D World', about_me: 'About Me', knob: 'Dial · turn to scroll' },   // tooltip / accessible names (match the page titles)
   keys: { a_day_in_my_life: 'yellow', spotify: 'orange', pen: 'lime', BLENDER_LOGO001: 'mint', about_me: 'about' },
@@ -192,7 +193,14 @@ function buildPage(key) {
       c.fillText('VR-CPR Training Game', X, y); links.push({ id: 'vrcpr', x: X, y: y - 62, w: lw, h: 80 }); y += 60;
     } else if (key === 'contact') {
       text('CONTACT DETAILS', 70, 700, 60, { lh: 1.25 });
-      for (const l of CONFIG.contact) text(l, 50, 500, 20);
+      const PH = 150, GAP = 34, pill = (x, y0, w, h) => { const r = h / 2; c.beginPath(); c.moveTo(x + r, y0); c.lineTo(x + w - r, y0); c.arc(x + w - r, y0 + r, r, -Math.PI / 2, Math.PI / 2); c.lineTo(x + r, y0 + h); c.arc(x + r, y0 + r, r, Math.PI / 2, Math.PI * 1.5); c.closePath(); };
+      c.lineWidth = 4; c.strokeStyle = '#000';
+      for (const [id, label, value] of CONFIG.contactRows) {
+        pill(X, y, MAXW, PH); c.stroke();
+        c.font = `500 28px ${MONO}`; c.fillText(label, X + 60, y + 58); c.font = `700 46px ${MONO}`; c.fillText(value, X + 60, y + 116);
+        c.font = `700 56px ${MONO}`; c.fillText('\u2197', X + MAXW - 110, y + 96);
+        links.push({ id, x: X, y, w: MAXW, h: PH }); y += PH + GAP;
+      }
     } else {
       const title = { lime: 'NOW LETS ADD SOME COLORS', mint: 'ADDING SOME DEPTH WOULD BE NICE TOO', orange: 'THE MUSIC' }[key];
       text(title, 70, 500, 0, { lh: 1.3 });
@@ -412,6 +420,7 @@ const say = (msg) => { liveEl.textContent = ''; setTimeout(() => { liveEl.textCo
 const BG_INERT = ['#skip', '#keynav', '#menu-btn', '#sound-btn', '#back', '#hint', '#pg', '#gl'];
 function setBgInert(on) { BG_INERT.forEach((s) => { const el = document.querySelector(s); if (el) el.inert = on; }); }
 $('#skip').addEventListener('click', (e) => { e.preventDefault(); const b = keynav.querySelector('button'); if (b) b.focus({ preventScroll: true }); });
+function openLink(u) { if (!u || u === '#') return; if (u.startsWith('mailto:')) location.href = u; else window.open(u, '_blank', 'noopener'); }
 const pgButton = (label, run) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pgb'; b.textContent = label; b.addEventListener('click', () => { ensureAudio(); sfx.click(); run(b); }); return b; };
 let pgMusic = null, pgAnnouncedTrack = -1;
 function musicSync() {
@@ -430,12 +439,13 @@ function pgBuild(key) {
   if (key === 'yellow') CASES.forEach((c, i) => pgBtns.append(pgButton('Open case study: ' + c.title, () => openCase(i))));
   else if (key === 'lime') pgBtns.append(pgButton('Open the illustrations gallery', () => openGallery(0, 'illus')));
   else if (key === 'mint') pgBtns.append(pgButton('Open the 3D works gallery', () => openGallery(0, 'works')));
+  else if (key === 'contact') CONFIG.contactRows.forEach(([id, label, value]) => pgBtns.append(pgButton(label === 'EMAIL' ? 'Email ' + value : 'Open ' + ({ instagram: 'Instagram', linkedin: 'LinkedIn', otherPortfolio: 'my other portfolio' }[id] || label) + ' (new tab)', () => openLink(CONFIG.links[id]))));
   else if (key === 'orange') {
     const prev = pgButton('Previous track', () => { prevSong(); musicSync(); }), play = pgButton('Play', () => { toggleSong(); setTimeout(musicSync, 80); }), next = pgButton('Next track', () => { setTrack(trackI + 1); musicSync(); });
     const like = pgButton('Like', () => { liked.has(trackI) ? liked.delete(trackI) : liked.add(trackI); S.dirty = true; musicSync(); });
     const seek = document.createElement('input'); seek.type = 'range'; seek.min = '0'; seek.max = '1000'; seek.value = '0'; seek.setAttribute('aria-label', 'Seek within the current track');
     seek.addEventListener('input', () => { seekSong(+seek.value / 1000); musicSync(); });
-    const list = pgButton('Open my Spotify playlist (new tab)', () => { const u = CONFIG.links.playlist; if (u && u !== '#') window.open(u, '_blank', 'noopener'); });
+    const list = pgButton('Open my Spotify playlist (new tab)', () => openLink(CONFIG.links.playlist));
     pgBtns.append(prev, play, next, like, seek, list); pgMusic = { prev, play, next, like, seek }; pgAnnouncedTrack = trackI; musicSync();
   }
 }
@@ -547,7 +557,7 @@ canvas.addEventListener('pointerdown', (e) => {
     if (id === 'seek') { seekSong((h.uv.x - 0.2368) / (0.6515 - 0.2368)); return; }
     if (CASE_IDX[id] !== undefined) { openCase(CASE_IDX[id]); return; }
     if (id === 'close') { openPage('about'); return; }                 // X button: back to the default About screen
-    const url = CONFIG.links[id]; if (url && url !== '#') window.open(url, '_blank', 'noopener');
+    openLink(CONFIG.links[id]);
     return;
   }
   const name = owner(h.object); if (!name) return;
