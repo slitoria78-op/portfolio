@@ -119,7 +119,9 @@ function fitSolve(p, f, u, right) {
     for (const [x, y, zz] of c) lean = Math.min(lean, zz - Math.max(Math.abs(x - xc) / (tX * limX), Math.abs(y - yc) / (tY * limY)));
     return { lean, sx: xc, sy: yc - yTarget * tY * (z - lean) };
   };
-  const H = solve(fitHome, 0.90, 0.0, 0.80), S = solve(fitScr, 0.93, 0.30, 0.55), k = A.focus;
+  // centre and size on the whole console (body + keys + screen), so nothing at the edges is cut off in either state
+  const H = solve(fitHome.concat(fitScr), 0.94, 0.0, 0.86);   // whole console (home, and the start of the camera move)
+  const S = solve(fitScr, 0.66, 0.25, 0.62), k = A.focus;        // the open screen, centred on itself
   return { lean: H.lean + (S.lean - H.lean) * k, sx: H.sx + (S.sx - H.sx) * k, sy: H.sy + (S.sy - H.sy) * k };
 }
 function applyCamera(t, parallax) {
@@ -1372,7 +1374,8 @@ function tick(now) {
   A.par.x += (A.parT.x - A.par.x) * (1 - Math.exp(-dt * 3)); A.par.y += (A.parT.y - A.par.y) * (1 - Math.exp(-dt * 3));
   A.focus += (((S.on && S.cur) ? 1 : 0) - A.focus) * (1 - Math.exp(-dt * 3));
   { const b = (!REDUCE && S.on && S.cur && BIAS[S.cur]) ? BIAS[S.cur] : [0, 0], k = 1 - Math.exp(-dt * 1.6); A.bias.x += (b[0] * A.focus - A.bias.x) * k; A.bias.y += (b[1] * A.focus - A.bias.y) * k; }
-  _par.x = A.par.x + A.bias.x; _par.y = A.par.y + A.bias.y;
+  const fw = fitWeight();   // portrait screens: no per-page sideways nudge, the fit below centres the whole console instead
+  _par.x = A.par.x + A.bias.x * (1 - fw); _par.y = A.par.y + A.bias.y * (1 - fw);
   applyCamera(A.t, _par);
   $('#hint').classList.toggle('gone', A.t > 0.04 || A.tT > 0.04);
   // screen logic
